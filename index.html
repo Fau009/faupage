@@ -1,0 +1,195 @@
+<title>Fau</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Minimal personal profile / link-in-bio for Fábio, known as Fau. A clean hero with a typewriter animation that cycles colorful roles and interests, then cards for his main projects Clio, Full Solutions and FortunyOne with their real brand identities and site links, a link to the full portfolio, and social links (Instagram, GitHub, LinkedIn) in the footer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=Fira+Code:wght@400;500&display=swap">
+<style>
+/* Layout: clean single column, content pulled to the top. Neutral page; each project
+   card carries its own real brand identity. Typewriter line cycles color per phrase. */
+:root{
+  --bg:#ffffff; --fg:#17151b; --muted:#6a6572; --line:#ececef; --surface:#ffffff; --accent:#8F0D87;
+  --font-disp:"Space Grotesk",system-ui,sans-serif; --font-body:"Inter",system-ui,sans-serif;
+  --font-mono:"Fira Code",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e0d11; --fg:#f2f0f5; --muted:#9a94a3; --line:#26242c; --surface:#161419; --accent:#d23fc8; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0e0d11; --fg:#f2f0f5; --muted:#9a94a3; --line:#26242c; --surface:#161419; --accent:#d23fc8; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{width:100%;max-width:960px;margin-inline:auto;
+  padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:var(--font-disp);font-weight:700;margin:0;line-height:1.08;text-wrap:balance}
+a{color:inherit;text-decoration:none}
+
+.theme-btn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:calc(env(safe-area-inset-right,0px) + 16px);z-index:20;
+  appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);
+  width:38px;height:38px;border-radius:11px;cursor:pointer;font-size:1rem;display:grid;place-items:center}
+.theme-btn:hover{border-color:var(--accent)}
+
+/* hero — pulled up */
+.hero{padding-block:clamp(2.4rem,7vh,3.6rem) clamp(2.6rem,8vh,4.4rem)}
+.hero h1{font-size:clamp(3rem,13vw,6rem);letter-spacing:-.03em}
+.hero h1 .ac{color:var(--accent)}
+.type-line{font-family:var(--font-mono);font-size:clamp(1.05rem,3.6vw,1.6rem);margin-top:1.3rem;min-height:1.6em;font-weight:500}
+.cursor{display:inline-block;width:.55ch;background:currentColor;color:transparent;margin-left:2px;border-radius:1px;animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+
+.sec-label{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+  display:flex;align-items:center;gap:12px;margin-bottom:1.6rem}
+.sec-label::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.projs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.card .top{height:134px;display:grid;place-items:center;padding:22px}
+.card .top img{max-height:78px;max-width:84%;object-fit:contain}
+.card .wm{font-family:var(--font-disp);font-weight:700;font-size:1.95rem;letter-spacing:-.02em;text-align:center;line-height:1.1}
+.card .wm small{display:block;font-family:var(--font-mono);font-weight:400;font-size:.58rem;letter-spacing:.14em;margin-top:9px;opacity:.85}
+.card .bd{background:var(--surface);padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .bd .k{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.card .bd h2{font-size:1.2rem}
+.card .bd p{margin:0;color:var(--muted);font-size:.92rem;flex:1}
+.card .lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.card .lk a{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:500;padding:7px 13px;border-radius:9px;border:1px solid var(--line);color:var(--fg);transition:.15s}
+.card .lk a:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.card .lk svg{width:14px;height:14px}
+/* identidades reais */
+.card.clio .top{background:#faf6ef} .card.clio .bd .k{color:#a3814f}
+.card.fs .top{background:#0c0c0c} .card.fs .bd .k{color:#8a8a8a}
+.card.fortuny .top{background:#f5f0e8} .card.fortuny .bd .k{color:#9a7a2e}
+.card.fortuny .wm{color:#1a3a5c} .card.fortuny .wm .g{color:#c9a84c} .card.fortuny .wm small{color:#9a7a2e}
+
+.portfolio{margin-top:26px;display:flex;justify-content:center}
+.portfolio a{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:.9rem;color:var(--fg);border:1px solid var(--line);border-radius:11px;padding:12px 20px;transition:.15s}
+.portfolio a:hover{border-color:var(--accent);color:var(--accent)}
+
+footer{margin-top:clamp(3.5rem,9vh,5.5rem);border-top:1px solid var(--line);padding-block:2.4rem}
+.social-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.social-row a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:11px;border:1px solid var(--line);font-size:.88rem;font-weight:500;transition:.15s}
+.social-row a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.social-row svg{width:17px;height:17px}
+.foot-note{text-align:center;color:var(--muted);font-size:.8rem;margin-top:1.4rem}
+.foot-note .dom{font-family:var(--font-mono);color:var(--accent)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.cursor{animation:none}}
+</style>
+
+<button class="theme-btn" id="theme" aria-label="Alternar tema">◐</button>
+
+<div class="wrap">
+  <header class="hero">
+    <h1>Sou <span class="ac">Fau</span></h1>
+    <div class="type-line" aria-live="polite"><span id="tw"></span><span class="cursor" id="cur">|</span></div>
+  </header>
+
+  <main>
+    <section>
+      <div class="sec-label">Projetos</div>
+      <div class="projs">
+
+        <article class="card clio">
+          <div class="top"><img src="assets/clio.png" alt="Clio" loading="lazy"></div>
+          <div class="bd">
+            <span class="k">Plataforma de jogos</span>
+            <h2>Clio</h2>
+            <p>Jogos multiplayer em tempo real — xadrez, UNO, Coup, pôquer e mais, com salas e ranking.</p>
+            <div class="lk">
+              <a href="https://clio.coliseunerd.com.br" target="_blank" rel="noopener">🔗 Site</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card fs">
+          <div class="top"><img src="assets/fs-logo.png" alt="Full Solutions" loading="lazy"></div>
+          <div class="bd">
+            <span class="k">Consultoria & Sites</span>
+            <h2>Full Solutions</h2>
+            <p>Minha marca de construção de sites: do briefing ao site no ar, com identidade, performance e SEO.</p>
+            <div class="lk">
+              <a href="https://fullsolutions.net.br" target="_blank" rel="noopener">🔗 Site</a>
+              <a href="https://www.instagram.com/thefullsolutions/" target="_blank" rel="noopener">📸 Instagram</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card fortuny">
+          <div class="top"><div class="wm">Fortuny<span class="g">One</span><small>SUA VIDA FINANCEIRA COM CLAREZA</small></div></div>
+          <div class="bd">
+            <span class="k">Gestão financeira</span>
+            <h2>FortunyOne</h2>
+            <p>Plataforma premium de finanças pessoais e da família: contas, metas e o dinheiro da casa com clareza.</p>
+            <div class="lk">
+              <a href="https://fortunyone.com.br" target="_blank" rel="noopener">🔗 Site</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="portfolio">
+        <a href="https://github.com/Fau009/central-de-projetos" target="_blank" rel="noopener">Portfólio completo →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="social-row">
+      <a href="https://www.instagram.com/fau9/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.22.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.05.41 2.22.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.22-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.05.36-2.22.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.22-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.05-.41-2.22C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.22.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.05-.36 2.22-.41C8.42 2.21 8.8 2.2 12 2.2Zm0 1.8c-3.15 0-3.5.01-4.74.07-.9.04-1.38.19-1.7.32-.43.16-.73.36-1.05.68-.32.32-.52.62-.68 1.05-.13.32-.28.8-.32 1.7C3.21 8.5 3.2 8.85 3.2 12s.01 3.5.07 4.74c.04.9.19 1.38.32 1.7.16.43.36.73.68 1.05.32.32.62.52 1.05.68.32.13.8.28 1.7.32 1.24.06 1.59.07 4.74.07s3.5-.01 4.74-.07c.9-.04 1.38-.19 1.7-.32.43-.16.73-.36 1.05-.68.32-.32.52-.62.68-1.05.13-.32.28-.8.32-1.7.06-1.24.07-1.59.07-4.74s-.01-3.5-.07-4.74c-.04-.9-.19-1.38-.32-1.7a2.8 2.8 0 0 0-.68-1.05 2.8 2.8 0 0 0-1.05-.68c-.32-.13-.8-.28-1.7-.32C15.5 4.01 15.15 4 12 4Zm0 3.06A4.94 4.94 0 1 1 12 17a4.94 4.94 0 0 1 0-9.88Zm0 1.8a3.14 3.14 0 1 0 0 6.28 3.14 3.14 0 0 0 0-6.28Zm5.14-.9a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0Z"/></svg>Instagram</a>
+      <a href="https://github.com/Fau009" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.26-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.39.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a>
+      <a href="https://www.linkedin.com/in/fabiocx/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.82-2.05 3.75-2.05C21.3 8.65 22 10.9 22 14v7h-4v-6.2c0-1.48-.03-3.38-2.06-3.38-2.06 0-2.38 1.6-2.38 3.27V21h-4V9Z"/></svg>LinkedIn</a>
+    </div>
+    <div class="foot-note"><span class="dom">fau.coliseunerd.com.br</span> · Fau · Coliseu Nerd</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById("theme");
+  try{var s=localStorage.getItem("fau-theme"); if(s) root.setAttribute("data-theme",s);}catch(e){}
+  btn.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark = cur ? cur==="dark" : matchMedia("(prefers-color-scheme:dark)").matches;
+    var n=dark?"light":"dark"; root.setAttribute("data-theme",n);
+    try{localStorage.setItem("fau-theme",n);}catch(e){}
+  });
+
+  // máquina de escrever com frases e cores variando
+  var frases=[
+    {t:"Pai de Família 👨‍👩‍👧",c:"#e0567a"},
+    {t:"Consultor de Sistemas 💻",c:"#4a7fb5"},
+    {t:"Católico ✝️",c:"#c9a84c"},
+    {t:"Teatreiro 🎭",c:"#b15bd0"},
+    {t:"Patins na veia 🛼",c:"#3aa39b"},
+    {t:"Soco no saco, foco no ringue 🥊",c:"#d8653f"},
+    {t:"Armador nas quadras 🏀",c:"#e08a3a"},
+    {t:"Devorador de livros 📚",c:"#5a9d5b"},
+    {t:"Geek de carteirinha 🎮",c:"#8F0D87"},
+    {t:"Maratonista de animes 🎌",c:"#c0405a"},
+    {t:"Construtor de ideias 🚀",c:"#5566d8"},
+    {t:"Fé, código e criatividade ✨",c:"#c9883a"}
+  ];
+  var tw=document.getElementById("tw"), line=document.querySelector(".type-line");
+  var reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  function cor(c){ line.style.color=c; }
+  if(reduce){ tw.textContent=frases[0].t; cor(frases[0].c); }
+  else{
+    var fi=0, ci=0, apagando=false; cor(frases[0].c);
+    (function passo(){
+      var f=frases[fi];
+      if(!apagando){
+        ci++; tw.textContent=f.t.slice(0,ci);
+        if(ci>=f.t.length){ apagando=true; return setTimeout(passo,1500); }
+        setTimeout(passo,55);
+      } else {
+        ci--; tw.textContent=f.t.slice(0,ci);
+        if(ci<=0){ apagando=false; fi=(fi+1)%frases.length; cor(frases[fi].c); return setTimeout(passo,220); }
+        setTimeout(passo,25);
+      }
+    })();
+  }
+})();
+</script>
